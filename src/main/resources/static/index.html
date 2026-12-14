@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Interview Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Interview Vault home">
+        <span class="brand-icon">iv</span>
+        <span>interview<span class="brand-light">vault</span></span>
+      </a>
+      <div class="sidebar-label">YOUR LIBRARY</div>
+      <nav id="category-nav" class="category-nav" aria-label="Question categories"></nav>
+      <button id="add-category-button" class="add-category-button" type="button"><span>＋</span> New category</button>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip-icon">✦</div>
+        <p><strong>Your knowledge, organized.</strong><br>Keep every answer ready for the next big opportunity.</p>
+        <span class="local-badge"><span></span> Saved to your local database</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>My library</span><span class="crumb-slash">/</span><strong id="breadcrumb-category">All questions</strong></div>
+        <div class="topbar-right"><span class="avatar">IV</span></div>
+      </header>
+
+      <section class="page-content">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL KNOWLEDGE BASE</div>
+            <h1>Interview prep,<br><span>all in one place.</span></h1>
+            <p class="page-subtitle">Capture what you learn. Revisit it when it matters.</p>
+          </div>
+          <button id="add-question-button" class="primary-button" type="button"><span>＋</span> Add a question</button>
+        </div>
+
+        <div class="stats-row">
+          <article class="stat-card">
+            <div class="stat-icon purple">◈</div>
+            <div><div class="stat-value" id="question-count">0</div><div class="stat-label">Questions saved</div></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon green">▤</div>
+            <div><div class="stat-value" id="category-count">0</div><div class="stat-label">Categories</div></div>
+          </article>
+          <article class="stat-card stat-note">
+            <div class="stat-icon yellow">✦</div>
+            <div><div class="stat-note-title">Small steps add up</div><div class="stat-label">One answer at a time.</div></div>
+          </article>
+        </div>
+
+        <section class="questions-section">
+          <div class="section-heading">
+            <div>
+              <h2 id="list-title">Your questions</h2>
+              <p id="list-description">Your growing collection of interview knowledge.</p>
+            </div>
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="search-input" type="search" placeholder="Search questions..." aria-label="Search questions">
+              <kbd>⌘ K</kbd>
+            </label>
+          </div>
+          <div id="error-message" class="error-message" role="alert" hidden></div>
+          <div id="question-list" class="question-list"></div>
+        </section>
+        <footer class="page-footer"><span>Built for your next great answer.</span><span>Interview Vault <span class="footer-dot">·</span> Personal &amp; private</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="question-dialog" class="modal">
+    <form id="question-form" class="modal-form">
+      <div class="modal-heading">
+        <div><div class="eyebrow">YOUR KNOWLEDGE BASE</div><h2 id="question-dialog-title">Add a question</h2></div>
+        <button class="icon-button close-dialog" type="button" aria-label="Close">×</button>
+      </div>
+      <label class="field-label" for="question-title">Question</label>
+      <input id="question-title" name="title" class="text-input" maxlength="180" placeholder="e.g. What is dependency injection?" required>
+      <label class="field-label" for="question-category">Category</label>
+      <select id="question-category" name="categoryId" class="text-input" required></select>
+      <div class="field-label answer-label">Your answer</div>
+      <div class="editor">
+        <div class="editor-toolbar" role="toolbar" aria-label="Answer formatting">
+          <button type="button" data-command="bold" aria-label="Bold"><strong>B</strong></button>
+          <button type="button" data-command="italic" aria-label="Italic"><em>I</em></button>
+          <button type="button" data-command="underline" aria-label="Underline"><u>U</u></button>
+          <span class="toolbar-divider"></span>
+          <button type="button" data-command="insertUnorderedList" aria-label="Bulleted list">☷</button>
+          <button type="button" data-command="insertOrderedList" aria-label="Numbered list">1.</button>
+          <button type="button" data-command="formatBlock" data-value="h3" aria-label="Heading">H</button>
+          <button type="button" data-command="formatBlock" data-value="blockquote" aria-label="Quote">❞</button>
+          <span class="toolbar-divider"></span>
+          <button id="insert-link-button" type="button" aria-label="Insert link">↗</button>
+        </div>
+        <div id="answer-editor" class="answer-editor" contenteditable="true" data-placeholder="Write your answer here. Use the toolbar to format it..." aria-label="Answer text editor"></div>
+      </div>
+      <div class="editor-hint"><span>✦</span> Add key points, examples, and code snippets to make revision easier.</div>
+      <div id="form-error" class="form-error" role="alert" hidden></div>
+      <div class="modal-actions">
+        <button class="secondary-button close-dialog" type="button">Cancel</button>
+        <button id="save-question-button" class="primary-button" type="submit">Save question</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="category-dialog" class="modal modal-small">
+    <form id="category-form" class="modal-form">
+      <div class="modal-heading">
+        <div><div class="eyebrow">ORGANIZE YOUR LIBRARY</div><h2>Add a category</h2></div>
+        <button class="icon-button close-dialog" type="button" aria-label="Close">×</button>
+      </div>
+      <label class="field-label" for="category-name">Category name</label>
+      <input id="category-name" name="name" class="text-input" maxlength="80" placeholder="e.g. Java, Angular, Spring Boot" required>
+      <label class="field-label" for="category-description">Description <span class="optional-label">Optional</span></label>
+      <input id="category-description" name="description" class="text-input" maxlength="240" placeholder="What are you preparing for?">
+      <div id="category-form-error" class="form-error" role="alert" hidden></div>
+      <div class="modal-actions">
+        <button class="secondary-button close-dialog" type="button">Cancel</button>
+        <button class="primary-button" type="submit">Create category</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>

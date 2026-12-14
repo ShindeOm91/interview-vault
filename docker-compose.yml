@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: interview-vault-postgres
+    environment:
+      POSTGRES_DB: interview_vault
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+    ports:
+      - "5432:5432"
+    volumes:
+      - interview-vault-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U root -d interview_vault"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  interview-vault-data:
